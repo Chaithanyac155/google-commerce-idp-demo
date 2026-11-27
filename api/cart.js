@@ -1,2 +1,2 @@
-import { requireUser } from './_google.js';
+import { requireUser } from '../lib/google.js';
 export default async function handler(req,res){if(req.method!=='POST')return res.status(405).json({error:'Method not allowed'});const user=await requireUser(req,res);if(!user)return;const items=Array.isArray(req.body?.items)?req.body.items:[];return res.status(200).json({saved:true,customerId:'CUS-'+user.id.slice(-8).toUpperCase(),itemCount:items.reduce((n,x)=>n+Math.max(0,Number(x.quantity)||0),0)});}
